@@ -86,6 +86,8 @@ INSTALLED_APPS = [
     'checkouts',
 
     'landing',
+    "rest_framework",
+    "predictions",
 ]
 
 SITE_ID = 1

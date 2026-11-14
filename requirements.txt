@@ -10,3 +10,7 @@ django-allauth-ui
 slippers
 django-widget-tweaks
 stripe
+djangorestframework==3.18.3
+joblib==1.6.0
+pandas==3.1.1
+scikit-learn==1.9.1

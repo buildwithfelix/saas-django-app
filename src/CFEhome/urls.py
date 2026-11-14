@@ -28,5 +28,6 @@ urlpatterns = [
     path('protected/user/', user_only_view, name='user_only'),
     path('protected/staff/', staff_only_view, name='staff_only'),
     path('', landing_page_view, name='home'),
+    path('api/', include("predictions.urls")),
 ]
 
