@@ -88,12 +88,15 @@ INSTALLED_APPS = [
     'landing',
     "rest_framework",
     "predictions",
+
+    "corsheaders",
 ]
 
 SITE_ID = 1
 ALLAUTH_UI_THEME = "light"
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware', 
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -225,3 +228,8 @@ else:
             'NAME': BASE_DIR / 'db.sqlite3',
         }
     }
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173", # React running through the hostname localhost
+    "http://127.0.0.1:5173", # React running through the loopback IP address 127.0.0.1
+]
