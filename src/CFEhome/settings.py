@@ -232,4 +232,5 @@ else:
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173", # React running through the hostname localhost
     "http://127.0.0.1:5173", # React running through the loopback IP address 127.0.0.1
+    "https://loan-approval-frontend-sof5.onrender.com/",
 ]
