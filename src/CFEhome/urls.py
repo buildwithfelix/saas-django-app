@@ -18,9 +18,10 @@ from django.contrib import admin
 from django.urls import path, include
 from .views import home_view, about_view, user_only_view, staff_only_view
 from landing.views import landing_page_view
+from rest_framework.authtoken.views import obtain_auth_token
+from predictions.views import CustomAuthToken
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
     path("checkout/", include("checkouts.urls")),
     path('accounts/', include('allauth.urls')), #Includes login, signup, password reset, etc.
     # path('', home_view, name='home'),
@@ -28,6 +29,9 @@ urlpatterns = [
     path('protected/user/', user_only_view, name='user_only'),
     path('protected/staff/', staff_only_view, name='staff_only'),
     path('', landing_page_view, name='home'),
+
+    path('admin/', admin.site.urls),
     path('api/', include("predictions.urls")),
+    path('api-token-auth/', CustomAuthToken.as_view(), name='api_token_auth'),
 ]
 

@@ -13,10 +13,16 @@ import os
 import dj_database_url
 from pathlib import Path
 from decouple import config
+import sys
 
 # Cast "True"/"1" to a Python boolean
 DEBUG = config("DJANGO_DEBUG", default=False, cast=bool)
 
+# Check if 'test' command was passed to manage.py
+IS_TESTING = 'test' in sys.argv
+
+# if IS_TESTING:
+#     DATABASES
 # If DJANGO_SECRET_KEY is missing, decauple raises an UndefinedValueError
 SECRET_KEY = config("DJANGO_SECRET_KEY")
 
@@ -67,8 +73,6 @@ INSTALLED_APPS = [
 
     # Custom Apps
     'visits',
-    'Commando',
-    'off',
 
     # django-allauth-ui
     'allauth_ui',
@@ -86,11 +90,23 @@ INSTALLED_APPS = [
     'checkouts',
 
     'landing',
+
+    # Third-party apps
     "rest_framework",
+    "rest_framework.authtoken", # Enables DRF Token Authentication database
     "predictions",
 
     "corsheaders",
 ]
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+}
 
 SITE_ID = 1
 ALLAUTH_UI_THEME = "light"
@@ -106,6 +122,12 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'allauth.account.middleware.AccountMiddleware', #django-allauth
+]
+
+# Development / Test Settings Only
+PASSWORD_HASHERS = [
+    "django.contrib.auth.hashers.MD5PasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
 ]
 
 # Allauth Behavior Settings
@@ -211,23 +233,28 @@ MAILERS = {
 
 DATABASE_URL = config("DATABASE_URL", default=None)
 
-if DATABASE_URL:
-    DATABASES = {
-        'default': dj_database_url.config(
-            default=DATABASE_URL,
-            conn_max_age=0,
-            conn_health_checks=True, #Verifies active connections
-        )
-    }
-    DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True
-else:
-    # Fallback to SQLite if DATABASE_URL is not set
+if IS_TESTING:
+    # For testing environment
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': BASE_DIR / 'test_db.sqlite3',
         }
     }
+elif DATABASE_URL:
+    # Production database configuration (Neon PostgreSQL via dj_database_url)
+
+    DATABASES = {
+        'default': dj_database_url.config(
+            default=DATABASE_URL,
+            conn_max_age=600, #Reuses the database upto 600 seconds
+            conn_health_checks=True
+        )
+    }
+
+    # Disable server-side cursors for Neon / transaction pooling
+    DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True
+
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173", # React running through the hostname localhost
