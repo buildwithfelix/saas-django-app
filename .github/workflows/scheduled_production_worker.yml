@@ -7,8 +7,8 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
-  on:
-    workflow_dispatch:
+on:
+  workflow_dispatch:
 
 # Tasks GitHub will perform
 jobs:

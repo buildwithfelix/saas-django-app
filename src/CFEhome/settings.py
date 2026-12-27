@@ -9,7 +9,7 @@ https://docs.djangoproject.com/en/6.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
-import os
+# import os
 import dj_database_url
 from pathlib import Path
 from decouple import config
@@ -26,8 +26,8 @@ IS_TESTING = 'test' in sys.argv
 # If DJANGO_SECRET_KEY is missing, decauple raises an UndefinedValueError
 SECRET_KEY = config("DJANGO_SECRET_KEY")
 
-STRIPE_SECRET_KEY = config("STRIPE_SECRET_KEY", default=None)
-STRIPE_PUB_KEY = config("STRIPE_PUB_KEY", default=None)
+# STRIPE_SECRET_KEY = config("STRIPE_SECRET_KEY", default=None)
+# STRIPE_PUB_KEY = config("STRIPE_PUB_KEY", default=None)
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -47,18 +47,17 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 CSRF_TRUSTED_ORIGINS = ["https://*.onrender.com"]
 
-# django-allauth 
+
 # Tells Django how to check credentials
 AUTHENTICATION_BACKENDS = [ 
     'django.contrib.auth.backends.ModelBackend',  #default username/password
-    'allauth.account.auth_backends.AuthenticationBackend', 
 ]
 
-SOCIALACCOUNT_PROVIDERS = {
-    'github': {
-        'VERIFIED_EMAIL': True
-    }
-}
+# SOCIALACCOUNT_PROVIDERS = {
+#     'github': {
+#         'VERIFIED_EMAIL': True
+#     }
+# }
 
 # Application definition
 
@@ -71,32 +70,13 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles', #Static file management
     'django.contrib.sites',
 
-    # Custom Apps
-    'visits',
-
-    # django-allauth-ui
-    'allauth_ui',
-    
-    # django-allauth
-    # (Built-in Allauth Apps), registers allauth's apps so Django finds their models, templates, and views
-    'allauth',
-    'allauth.account',
-    'allauth.socialaccount',
-    'allauth.socialaccount.providers.github',
-    'widget_tweaks',
-    'slippers',
-    'subscriptions',
-    'customers',
-    'checkouts',
-
-    'landing',
-
-    # Third-party apps
+    # Third-party apps & CORS middleware
     "rest_framework",
     "rest_framework.authtoken", # Enables DRF Token Authentication database
-    "predictions",
-
     "corsheaders",
+
+    # Local Machine Learning applications
+    "predictions",
 ]
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
@@ -109,7 +89,6 @@ REST_FRAMEWORK = {
 }
 
 SITE_ID = 1
-ALLAUTH_UI_THEME = "light"
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
@@ -121,7 +100,6 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'allauth.account.middleware.AccountMiddleware', #django-allauth
 ]
 
 # Development / Test Settings Only
@@ -130,13 +108,6 @@ PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
 ]
 
-# Allauth Behavior Settings
-ACCOUNT_LOGIN_METHODS = {"username", "email"}
-ACCOUNT_SIGNUP_FIELDS = ["email*", "username*", "password1*", "password1*"]
-ACCOUNT_EMAIL_VERIFICATION = 'mandatory' # Forces users to verify email before logging in
-LOGIN_URL = '/accounts/login/'
-LOGIN_REDIRECT_URL = '/'
-LOGOUT_REDIRECT_URL = '/'
 
 ROOT_URLCONF = 'CFEhome.urls'
 
@@ -194,9 +165,6 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-STATICFILES_DIRS = [
-    BASE_DIR / 'static_files',
-]
 
 STATIC_ROOT = BASE_DIR.parent / 'local_cdn'
 
